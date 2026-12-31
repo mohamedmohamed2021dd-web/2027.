@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ليلة رأس السنة 2027 — عرض ملكي مباشر</title>
+<style>
+:root{--g1:#fff6d1;--g2:#e8c25e;--g3:#b3821c;--ivory:#fff8e9;--champ:#ead9b7}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#02040c;color:var(--ivory);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;user-select:none}
+.stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 90%,rgba(112,62,18,.24),transparent 50%),radial-gradient(ellipse at 50% 35%,rgba(28,52,118,.34),transparent 62%),linear-gradient(180deg,#02040c,#070e26 60%,#120b24)}
+#skyCanvas,#dustCanvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#skyCanvas{z-index:2;cursor:crosshair}
+#dustCanvas{z-index:11;pointer-events:none;transition:opacity 1.2s}
+body.revealed #dustCanvas{opacity:0}
+.spotlight{position:fixed;top:50%;left:50%;width:min(94vw,960px);height:min(94vw,960px);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(232,194,94,.16),rgba(232,194,94,.04) 40%,transparent 72%);pointer-events:none;z-index:3;opacity:0;transition:opacity 2.4s .9s}
+body.revealed .spotlight{opacity:1}
+.corner-tools{position:fixed;top:14px;left:14px;z-index:25;display:flex;gap:8px}
+.icon-btn,.sound-pill{border:1px solid rgba(232,194,94,.45);background:rgba(12,4,8,.68);color:var(--g1);cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.45);transition:.2s}
+.icon-btn{width:40px;height:40px;border-radius:50%;font-size:1.05rem;display:grid;place-items:center}
+.sound-pill{position:fixed;top:14px;right:14px;z-index:25;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-family:inherit;font-size:.82rem;font-weight:600}
+.icon-btn:hover,.sound-pill:hover{background:rgba(232,194,94,.22);border-color:var(--g1)}
+.celebration-layer{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:24px 18px;text-align:center;pointer-events:none}
+.card{position:relative;max-width:780px;width:100%;padding:clamp(26px,5vw,52px) clamp(20px,4vw,48px);border-radius:28px;background:linear-gradient(180deg,rgba(8,12,30,.68),rgba(16,9,28,.62));border:1.5px solid rgba(232,194,94,.48);box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 0 6px rgba(232,194,94,.06),inset 0 1px 0 rgba(255,246,209,.34);backdrop-filter:blur(10px);pointer-events:auto;opacity:0;transform:translateY(34px) scale(.94);transition:opacity 1.4s .9s,transform 1.5s cubic-bezier(.22,1,.36,1) .9s}
+body.revealed .card{opacity:1;transform:translateY(0) scale(1)}
+.co{position:absolute;width:24px;height:24px;border:2px solid rgba(232,194,94,.68);pointer-events:none}
+.tr{top:14px;right:14px;border-left:0;border-bottom:0;border-top-right-radius:8px}
+.tl{top:14px;left:14px;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.br{bottom:14px;right:14px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.bl{bottom:14px;left:14px;border-right:0;border-top:0;border-bottom-left-radius:8px}
+.badge{display:inline-flex;padding:6px 20px;border-radius:999px;background:rgba(232,194,94,.12);border:1px solid rgba(232,194,94,.44);color:var(--g1);font-size:clamp(.84rem,2.2vw,.96rem);margin-bottom:14px}
+.year{font-size:clamp(4.4rem,16vw,9rem);font-weight:900;line-height:.92;letter-spacing:.06em;direction:ltr;background:linear-gradient(110deg,#fff6d1,#e8c25e 30%,#fffbe6 50%,#b3821c 74%,#f5d87f);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 32px rgba(232,194,94,.55));animation:shimmer 4.5s linear infinite;margin-bottom:12px}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+.divider{width:min(220px,60%);height:1px;margin:12px auto 18px;background:linear-gradient(90deg,transparent,var(--g2),transparent);position:relative}
+.divider::after{content:"✦";position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);color:var(--g1);font-size:.85rem;text-shadow:0 0 12px rgba(232,194,94,.9)}
+h1{font-size:clamp(1.75rem,5vw,3rem);font-weight:800;color:var(--ivory);text-shadow:0 2px 24px rgba(232,194,94,.36);margin-bottom:10px}
+.rec{font-size:clamp(1.05rem,2.8vw,1.35rem);color:var(--g1);font-weight:600;margin-bottom:12px;display:none}
+.body{font-size:clamp(1rem,2.5vw,1.22rem);line-height:1.86;color:var(--champ);max-width:610px;margin:0 auto 22px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(232,194,94,.45);background:rgba(232,194,94,.12);color:var(--ivory);padding:10px 17px;border-radius:999px;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover{background:rgba(232,194,94,.24);transform:translateY(-2px)}
+.btn.gold{background:linear-gradient(135deg,var(--g1),var(--g2) 45%,var(--g3));color:#1f060b;border-color:var(--g1);font-weight:800}
+.hint{margin-top:15px;font-size:.84rem;color:rgba(255,246,209,.7);animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.48}50%{opacity:1}}
+.curtain-sys{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
+.cp{position:fixed;top:0;bottom:0;width:51.8vw;background:repeating-linear-gradient(90deg,#0f0104 0,#3a0411 22px,#680c20 42px,#35040f 64px,#0d0103 86px);box-shadow:inset 0 0 120px rgba(0,0,0,.82);transition:transform 2.7s cubic-bezier(.76,0,.16,1);will-change:transform}
+.cp::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(232,194,94,.1),transparent 60%),linear-gradient(180deg,rgba(0,0,0,.58),rgba(0,0,0,.06) 45%,rgba(0,0,0,.72))}
+.cl{left:0;border-right:4px solid var(--g2);box-shadow:18px 0 55px rgba(0,0,0,.78)}
+.cr{right:0;border-left:4px solid var(--g2);box-shadow:-18px 0 55px rgba(0,0,0,.78)}
+.hem{position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,var(--g3) 0,var(--g1) 8px,var(--g3) 16px);opacity:.78;border-top:2px solid var(--g1)}
+.tassel{position:absolute;top:42%;width:28px;display:flex;flex-direction:column;align-items:center}
+.cl .tassel{right:clamp(28px,36vw,480px)}
+.cr .tassel{left:clamp(28px,36vw,480px)}
+.tc{width:4px;height:44px;background:linear-gradient(180deg,var(--g1),var(--g3))}
+.tk{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--g1),var(--g3))}
+.ts{width:24px;height:52px;margin-top:-2px;border-radius:5px 5px 11px 11px;background:repeating-linear-gradient(90deg,#8a6010 0,#ffeaa0 4px,#8a6010 8px)}
+body.revealed .cl{transform:translateX(-96%)}
+body.revealed .cr{transform:translateX(96%)}
+.valance{position:fixed;top:0;left:0;right:0;height:clamp(50px,7vh,72px);z-index:13;pointer-events:none;background:repeating-linear-gradient(90deg,#120105 0,#4e0717 24px,#750f24 42px,#1a0207 62px);border-bottom:4px solid var(--g2);box-shadow:0 14px 38px rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:space-around}
+.bulb{width:7px;height:7px;border-radius:50%;background:#fff6cf;box-shadow:0 0 12px 3px rgba(246,206,102,.85);transform:translateY(5px);animation:tw 2s ease-in-out infinite alternate}
+.bulb:nth-child(2n){animation-delay:.5s}.bulb:nth-child(3n){animation-delay:1s}
+@keyframes tw{0%{opacity:.42;transform:translateY(5px) scale(.85)}100%{opacity:1;transform:translateY(5px) scale(1.18)}}
+.cd-overlay{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:74px 18px 42px;text-align:center;transition:opacity .7s,transform .9s}
+body.revealed .cd-overlay{opacity:0;transform:scale(1.06);pointer-events:none}
+.emblem{width:clamp(64px,12vw,84px);height:clamp(64px,12vw,84px);border-radius:50%;border:1.5px solid var(--g2);background:radial-gradient(circle at 35% 30%,rgba(72,10,24,.95),rgba(16,2,6,.98));box-shadow:0 0 0 6px rgba(232,194,94,.12),0 14px 40px rgba(0,0,0,.7);display:grid;place-items:center;font-size:clamp(1.6rem,3.8vw,2.2rem);margin-bottom:16px}
+.pre-sub{font-size:clamp(.9rem,2.3vw,1.08rem);color:var(--g1);margin-bottom:6px}
+.pre-title{font-size:clamp(1.6rem,4.8vw,2.8rem);font-weight:800;background:linear-gradient(110deg,#fff6d1,#e8c25e 45%,#fff8dc 70%,#b3821c);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:24px}
+.cd-grid{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.4vw,22px);direction:ltr;margin-bottom:24px}
+.tbox{min-width:clamp(76px,22vw,140px);padding:clamp(14px,3vw,24px) clamp(10px,2vw,18px);border-radius:22px;background:linear-gradient(180deg,rgba(16,2,6,.96),rgba(36,5,13,.98));border:1.5px solid rgba(232,194,94,.62);box-shadow:0 22px 48px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,246,209,.34)}
+.tval{font-size:clamp(2.2rem,7.5vw,4.4rem);font-weight:900;line-height:1;color:var(--g1);font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(232,194,94,.55)}
+.tlbl{margin-top:8px;font-size:clamp(.76rem,2vw,.92rem);color:var(--champ);font-weight:600}
+.tsep{font-size:clamp(1.9rem,5vw,3.4rem);color:var(--g2);font-weight:800;animation:blink 1s step-end infinite}
+@keyframes blink{0%,50%{opacity:.92}51%,100%{opacity:.22}}
+.lock{display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:999px;background:rgba(12,2,5,.86);border:1px solid rgba(232,194,94,.36);color:var(--champ);font-size:.9rem;font-variant-numeric:tabular-nums}
+.ldot{width:8px;height:8px;border-radius:50%;background:var(--g2);box-shadow:0 0 10px var(--g2);animation:pulse 1.8s infinite}
+.final{position:fixed;inset:0;z-index:18;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(232,194,94,.22),rgba(12,1,5,.8) 72%);transition:opacity .25s}
+.final.active{opacity:1}
+.fnum{font-size:clamp(8.5rem,36vw,20rem);font-weight:900;color:var(--g1);text-shadow:0 0 42px rgba(232,194,94,.92);animation:pop .95s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes pop{0%{transform:scale(.45);opacity:0}24%{transform:scale(1.1);opacity:1}74%{transform:scale(1);opacity:1}100%{transform:scale(1.26);opacity:0}}
+.lantern-layer{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.lantern{position:fixed;bottom:-95px;display:flex;flex-direction:column;align-items:center;animation:floatL linear forwards;filter:drop-shadow(0 0 18px rgba(255,196,78,.78))}
+.lbody{width:44px;height:54px;border-radius:16px 16px 10px 10px;background:radial-gradient(circle at 50% 62%,#fff8cb,#f5b63c 52%,#9e3e12)}
+.ltxt{margin-top:6px;padding:3px 10px;border-radius:10px;background:rgba(12,8,22,.78);border:1px solid rgba(232,194,94,.45);color:var(--g1);font-size:.76rem;max-width:156px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes floatL{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:1}50%{transform:translateY(-58vh) translateX(22px)}100%{transform:translateY(-118vh) translateX(-16px);opacity:0}}
+.modal-bg{position:fixed;inset:0;z-index:35;background:rgba(2,4,12,.76);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:440px;background:linear-gradient(180deg,#151126,#0b0816);border:1.5px solid rgba(232,194,94,.46);border-radius:22px;padding:22px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:var(--g1);font-weight:800}
+.xbtn{width:32px;height:32px;border-radius:50%;border:1px solid rgba(232,194,94,.36);background:rgba(255,255,255,.06);color:#fff;font-size:1.1rem;cursor:pointer}
+.fld{margin-bottom:12px;text-align:right}
+.fld label{display:block;font-size:.86rem;color:var(--g1);margin-bottom:5px;font-weight:600}
+.fld input,.fld textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(232,194,94,.36);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:.94rem;outline:none}
+.wlist{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:180px;overflow-y:auto}
+.witem{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:rgba(232,194,94,.1);font-size:.9rem}
+.wdel{border:0;background:transparent;color:#ffa5a5;cursor:pointer}
+.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%) translateY(-14px);z-index:40;padding:8px 18px;border-radius:999px;background:rgba(14,10,24,.94);border:1px solid rgba(232,194,94,.55);color:var(--g1);font-size:.88rem;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:520px){.tassel{display:none}}
+</style>
+</head>
+<body>
+<div class="stage"></div>
+<canvas id="skyCanvas"></canvas>
+<div class="lantern-layer" id="lanternLayer"></div>
+<div class="spotlight"></div>
+
+<button class="sound-pill" id="soundBtn" type="button"><span id="soundIcon">🔊</span> <span id="soundLabel">الصوت والموسيقى</span></button>
+<div class="corner-tools">
+  <button class="icon-btn" id="customBtn" type="button" title="تخصيص">✏️</button>
+  <button class="icon-btn" id="fullBtn" type="button" title="ملء الشاشة">⛶</button>
+</div>
+
+<section class="celebration-layer">
+  <div class="card">
+    <span class="co tr"></span><span class="co tl"></span><span class="co br"></span><span class="co bl"></span>
+    <div class="badge" id="dateBadge">✦ 1 جانفي 2027 • بداية عام جديد ✦</div>
+    <div class="year" id="yearHero">2027</div>
+    <div class="divider"></div>
+    <h1 id="gTitle">كل عام وأنتم بألف خير</h1>
+    <div class="rec" id="recLine"></div>
+    <p class="body" id="gBody">سنة جديدة تُفتح أبوابها بالأمل والسكينة. نتمنى لكم فيها دوام الصحة والعافية، وراحة البال، وأياماً عامرة بالفرح والنجاح وتحقيق كل الأماني الجميلة.</p>
+    <div class="actions">
+      <button class="btn gold" id="finaleBtn" type="button">🎆 دفعة ألعاب نارية كبرى</button>
+      <button class="btn" id="wishBtn" type="button">🏮 أطلق أمنية لـ 2027</button>
+      <button class="btn" id="nextBtn" type="button">💌 رسالة أخرى</button>
+      <button class="btn" id="copyBtn" type="button">📋 نسخ التهنئة</button>
+    </div>
+    <div class="hint">اضغط في أي مكان في السماء لإطلاق ألعاب نارية إضافية ✨</div>
+  </div>
+</section>
+
+<div class="curtain-sys" aria-hidden="true">
+  <div class="valance" id="valance"></div>
+  <div class="cp cl"><div class="tassel"><div class="tc"></div><div class="tk"></div><div class="ts"></div></div><div class="hem"></div></div>
+  <div class="cp cr"><div class="tassel"><div class="tc"></div><div class="tk"></div><div class="ts"></div></div><div class="hem"></div></div>
+</div>
+<canvas id="dustCanvas"></canvas>
+
+<section class="cd-overlay">
+  <div class="emblem">👑</div>
+  <div class="pre-sub">يُفتح الستار تلقائياً عند منتصف الليل 00:00</div>
+  <h2 class="pre-title" id="preTitle">ليلة استقبال العام الجديد 2027</h2>
+  <div class="cd-grid">
+    <div class="tbox"><div class="tval" id="cdH">00</div><div class="tlbl">ساعة</div></div>
+    <div class="tsep">:</div>
+    <div class="tbox"><div class="tval" id="cdM">00</div><div class="tlbl">دقيقة</div></div>
+    <div class="tsep">:</div>
+    <div class="tbox"><div class="tval" id="cdS">00</div><div class="tlbl">ثانية</div></div>
+  </div>
+  <div class="lock"><span class="ldot"></span><span>الوقت الحالي:</span><strong id="liveClock" dir="ltr">00:00:00</strong></div>
+</section>
+
+<div class="final" id="finalCD"><div class="fnum" id="finalNum">10</div></div>
+
+<div class="modal-bg" id="cModal"><div class="modal">
+  <div class="mh"><span>✏️ تخصيص رسالة العام الجديد</span><button class="xbtn" id="cClose">×</button></div>
+  <div class="fld"><label>إلى من تُهدى؟ (اختياري)</label><input id="iRec" placeholder="عائلتي، أصدقائي..."></div>
+  <div class="fld"><label>العنوان</label><input id="iTitle"></div>
+  <div class="fld"><label>النص</label><textarea id="iBody" rows="4"></textarea></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" id="cReset">افتراضي</button><button class="btn gold" id="cSave">حفظ</button></div>
+</div></div>
+
+<div class="modal-bg" id="wModal"><div class="modal">
+  <div class="mh"><span>🏮 أطلق أمنيتك في سماء 2027</span><button class="xbtn" id="wClose">×</button></div>
+  <div class="fld"><label>أمنية للعام الجديد</label><input id="wInput" placeholder="الصحة والنجاح لجميع الأحباب"></div>
+  <div style="display:flex;justify-content:flex-end"><button class="btn gold" id="wLaunch">✨ أطلق الفانوس</button></div>
+  <div class="wlist" id="wList"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const SK='ny27_cfg',WK='ny27_w',DEF={recipient:'',title:'كل عام وأنتم بألف خير',body:'سنة جديدة تُفتح أبوابها بالأمل والسكينة. نتمنى لكم فيها دوام الصحة والعافية، وراحة البال، وأياماً عامرة بالفرح والنجاح وتحقيق كل الأماني الجميلة.'};
+const MSGS=[DEF.body,'مع دقات منتصف الليل، نستقبل عام 2027 بقلوب مطمئنة وأحلام أكبر. عام سعيد مليء بالخير والبركات واللحظات التي لا تُنسى.','سنة جديدة سعيدة! عسى أن تحمل لكم 2027 بدايات موفقة، وأخباراً سارة، وضحكات دافئة مع كل من تحبون.','عام جديد، صفحة بيضاء، وفرصة لصناعة ذكريات أروع. كل عام وأنتم بخير وسعادة ونجاح دائم!'];
+const ld=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let cfg={...DEF,...ld(SK,{})},wishes=ld(WK,[]),pi=0,soundOn=true,actx=null,songTimer=null,songOn=false,revealed=false,lastN=null;
+const $=id=>document.getElementById(id),val=$('valance'),toast=$('toast');
+for(let i=0;i<Math.max(16,Math.floor(innerWidth/44));i++){const b=document.createElement('span');b.className='bulb';val.appendChild(b)}
+let tt;const tip=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2500)};
+const applyCfg=()=>{$('gTitle').textContent=cfg.title||DEF.title;$('gBody').textContent=cfg.body||DEF.body;const r=(cfg.recipient||'').trim();$('recLine').style.display=r?'block':'none';$('recLine').textContent=r?`✦ إلى: ${r} ✦`:''};applyCfg();
+const aud=()=>{if(!soundOn)return null;try{if(!actx)actx=new(AudioContext||webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}catch{return null}};
+const updS=()=>{ $('soundIcon').textContent=soundOn?(songOn?'🎵':'🔊'):'🔇'; $('soundLabel').textContent=soundOn?(songOn?'أغنية العام الجديد':'الصوت مفعّل'):'الصوت مكتوم'; };
+const bell=(f,t,d,v=.11)=>{const c=aud();if(!c)return;const o1=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter(),g2=c.createGain();o1.type='triangle';o2.type='sine';o1.frequency.setValueAtTime(f,t);o2.frequency.setValueAtTime(f*2,t);fl.type='lowpass';fl.frequency.setValueAtTime(2400,t);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.025);g.gain.exponentialRampToValueAtTime(.0008,t+d);g2.gain.value=.25;o1.connect(fl);o2.connect(g2);g2.connect(fl);fl.connect(g);g.connect(c.destination);o1.start(t);o2.start(t);o1.stop(t+d+.05);o2.stop(t+d+.05)};
+const N={C4:261.63,D4:293.66,F4:349.23,G4:392,A4:440,C5:523.25,D5:587.33};
+const SONG=[[N.C4,1],[N.F4,1.5],[N.F4,.5],[N.F4,1],[N.A4,1],[N.G4,1.5],[N.F4,.5],[N.G4,1],[N.A4,1],[N.F4,1.5],[N.F4,.5],[N.A4,1],[N.C5,1],[N.D5,3],[N.D5,1],[N.C5,1.5],[N.A4,.5],[N.A4,1],[N.F4,1],[N.G4,1.5],[N.F4,.5],[N.G4,1],[N.A4,1],[N.F4,1.5],[N.D4,.5],[N.D4,1],[N.C4,1],[N.F4,3],[N.D5,1],[N.C5,1.5],[N.A4,.5],[N.A4,1],[N.F4,1],[N.G4,1.5],[N.F4,.5],[N.G4,1],[N.D5,1],[N.C5,1.5],[N.A4,.5],[N.A4,1],[N.C5,1],[N.D5,3],[N.D5,1],[N.C5,1.5],[N.A4,.5],[N.A4,1],[N.F4,1],[N.G4,1.5],[N.F4,.5],[N.G4,1],[N.A4,1],[N.F4,1.5],[N.D4,.5],[N.D4,1],[N.C4,1],[N.F4,4]];
+const playCycle=()=>{if(!soundOn||!songOn)return;const c=aud();if(!c)return;let t=c.currentTime+.08,tot=0;SONG.forEach(([f,b])=>{bell(f,t,b*.75,.1);t+=b*.52;tot+=b});songTimer=setTimeout(playCycle,Math.floor((tot*.52+.8)*1000))};
+const startSong=()=>{if(!soundOn||songOn)return;songOn=true;updS();playCycle()};
+const stopSong=()=>{songOn=false;clearTimeout(songTimer);updS()};
+const tick=(ac)=>{const c=aud();if(!c)return;const n=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=ac?'triangle':'sine';o.frequency.setValueAtTime(ac?988:659,n);o.frequency.exponentialRampToValueAtTime(ac?523:330,n+.09);g.gain.setValueAtTime(ac?.16:.08,n);g.gain.exponentialRampToValueAtTime(.001,n+.12);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.13)};
+const boom=()=>{const c=aud();if(!c)return;const n=c.currentTime,d=.5,b=c.createBuffer(1,Math.floor(c.sampleRate*d),c.sampleRate),dt=b.getChannelData(0);for(let i=0;i<dt.length;i++)dt[i]=(Math.random()*2-1)*Math.pow(1-i/dt.length,2.3);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(520,n);f.frequency.exponentialRampToValueAtTime(80,n+d);g.gain.setValueAtTime(.11,n);g.gain.exponentialRampToValueAtTime(.001,n+d);s.connect(f);f.connect(g);g.connect(c.destination);s.start(n)};
+$('soundBtn').onclick=()=>{soundOn=!soundOn;if(soundOn){aud();if(revealed)startSong();else tick(true);tip(revealed?'تم تشغيل أغنية العام الجديد 🎵':'تم تفعيل الصوت ✨')}else{stopSong();tip('تم كتم الصوت 🔇')}updS()};
+document.addEventListener('pointerdown',()=>{if(soundOn){aud();if(revealed&&!songOn)startSong()}},{once:true});
+const dc=$('dustCanvas'),dx=dc.getContext('2d');let dust=[];
+const rDust=()=>{const r=Math.min(devicePixelRatio||1,2);dc.width=innerWidth*r;dc.height=innerHeight*r;dx.setTransform(r,0,0,r,0,0);dust=Array.from({length:60},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.6,vy:-(.2+Math.random()*.4),a:Math.random()*6.28}))};rDust();addEventListener('resize',rDust);
+const sc=$('skyCanvas'),x=sc.getContext('2d');let W=innerWidth,H=innerHeight,stars=[],rockets=[],parts=[],conf=[],flash=0;
+const rSky=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;sc.width=W*r;sc.height=H*r;x.setTransform(r,0,0,r,0,0);stars=Array.from({length:170},()=>({x:Math.random()*W,y:Math.random()*H*.88,r:Math.random()*1.6+.35,a:Math.random()*6.28,s:.005+Math.random()*.018}))};rSky();addEventListener('resize',rSky);
+const PAL=[['#fff6d1','#e8c25e','#ffb642','#fff'],['#ff6b8b','#ffc2d1','#ffe57f','#fff'],['#6ee7f7','#a5f3fc','#fde68a','#fff'],['#d8b4fe','#f9a8d4','#fde68a','#fff']];
+const launch=(tx,ty)=>{const px=tx??W*(.1+Math.random()*.8),py=ty??H*(.14+Math.random()*.36),p=PAL[Math.floor(Math.random()*PAL.length)],f=36+Math.random()*14,sx=px+(Math.random()-.5)*90;rockets.push({x:sx,y:H+10,vx:(px-sx)/f,vy:-(H+10-py)/f,ty:py,p,tr:[]})};
+const burst=(px,py,p)=>{flash=Math.max(flash,.08);if(Math.random()<.85)boom();for(let i=0;i<78;i++){const a=Math.random()*6.28,sp=Math.pow(Math.random(),.45)*6+.8;parts.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,d:.012+Math.random()*.012,c:p[Math.floor(Math.random()*p.length)],s:1.8+Math.random()*1.8,h:[]})}};
+const spConf=(n=120)=>{const cs=['#fff6d1','#e8c25e','#d4961d','#fff','#ffd166','#c084fc'];for(let i=0;i<n;i++)conf.push({x:Math.random()*W,y:-20-Math.random()*H*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,w:6+Math.random()*7,h:4+Math.random()*5,r:Math.random()*6.28,vr:(Math.random()-.5)*.16,c:cs[i%cs.length]})};
+const finale=()=>{aud();for(let w=0;w<6;w++)setTimeout(()=>{if(revealed){launch();launch()}},w*260);spConf(85)};
+sc.addEventListener('pointerdown',e=>{if(revealed){aud();launch(e.clientX,Math.min(e.clientY,H*.72))}});
+const loop=()=>{
+  if(!revealed){dx.clearRect(0,0,W,H);dust.forEach(m=>{m.y+=m.vy;m.a+=.018;if(m.y<-10){m.y=H+10;m.x=Math.random()*W}dx.fillStyle=`rgba(255,232,152,${.25+(Math.sin(m.a)*.5+.5)*.6})`;dx.beginPath();dx.arc(m.x,m.y,m.r,0,6.28);dx.fill()})}
+  x.globalCompositeOperation='source-over';x.fillStyle='rgba(4,7,19,.24)';x.fillRect(0,0,W,H);
+  if(flash>.002){x.fillStyle=`rgba(255,232,168,${flash})`;x.fillRect(0,0,W,H);flash*=.88}
+  stars.forEach(s=>{s.a+=s.s;x.fillStyle=`rgba(255,248,224,${.2+(Math.sin(s.a)*.5+.5)*.7})`;x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()});
+  x.globalCompositeOperation='lighter';
+  for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.x+=r.vx;r.y+=r.vy;x.fillStyle='#fff';x.beginPath();x.arc(r.x,r.y,2.8,0,6.28);x.fill();if(r.y<=r.ty){burst(r.x,r.y,r.p);rockets.splice(i,1)}}
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.vx*=.956;p.vy=p.vy*.956+.07;p.x+=p.vx;p.y+=p.vy;p.a-=p.d;if(p.a<=0){parts.splice(i,1);continue}x.globalAlpha=p.a;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.s,0,6.28);x.fill()}
+  x.globalAlpha=1;x.globalCompositeOperation='source-over';
+  for(let i=conf.length-1;i>=0;i--){const c=conf[i];c.x+=c.vx+Math.sin(c.r)*.6;c.y+=c.vy;c.r+=c.vr;if(c.y>H+30){conf.splice(i,1);continue}x.save();x.translate(c.x,c.y);x.rotate(c.r);x.fillStyle=c.c;x.fillRect(-c.w/2,-c.h/2,c.w,c.h);x.restore()}
+  requestAnimationFrame(loop)
+};loop();
+let initD=new Date().getDate(),initM=new Date().getMonth();
+const reveal=()=>{if(revealed)return;revealed=true;$('finalCD').classList.remove('active');document.body.classList.add('revealed');setTimeout(()=>spConf(130),600);setTimeout(()=>{for(let i=0;i<4;i++)setTimeout(launch,i*320);setInterval(()=>{if(revealed)launch()},1150)},700);setTimeout(startSong,1100)};
+const p2=v=>String(v).padStart(2,'0');
+const clock=()=>{const n=new Date();$('liveClock').textContent=`${p2(n.getHours())}:${p2(n.getMinutes())}:${p2(n.getSeconds())}`;const isNY=n.getMonth()===0&&n.getDate()===1,yr=isNY?n.getFullYear():n.getFullYear()+1;$('yearHero').textContent=yr;$('dateBadge').textContent=`✦ 1 جانفي ${yr} • بداية عام جديد ✦`;$('preTitle').textContent=`ليلة استقبال العام الجديد ${yr}`;if(revealed)return;if(isNY||n.getDate()!==initD||n.getMonth()!==initM){reveal();return}const nm=new Date(n);nm.setHours(24,0,0,0);const ts=Math.ceil(Math.max(0,nm-n)/1000);$('cdH').textContent=p2(Math.floor(ts/3600));$('cdM').textContent=p2(Math.floor((ts%3600)/60));$('cdS').textContent=p2(ts%60);if(ts<=10&&ts>0){if(lastN!==ts){lastN=ts;$('finalCD').classList.add('active');const f=$('finalNum');f.textContent=ts;f.style.animation='none';void f.offsetWidth;f.style.animation='pop .95s cubic-bezier(.22,1,.36,1) forwards';tick(ts<=3)}}else if(ts===0)reveal();else $('finalCD').classList.remove('active')};clock();setInterval(clock,250);
+$('finaleBtn').onclick=finale;
+$('nextBtn').onclick=()=>{pi=(pi+1)%MSGS.length;cfg.body=MSGS[pi];applyCfg();sv(SK,cfg);tip('تم تغيير الرسالة ✨')};
+$('copyBtn').onclick=()=>{const t=[cfg.title,cfg.recipient?`إلى: ${cfg.recipient}`:'',cfg.body].filter(Boolean).join('\n');const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');tip('تم النسخ 📋')}catch{}a.remove()};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>tip('تم النسخ 📋'),fb):fb()};
+$('fullBtn').onclick=()=>{!document.fullscreenElement?document.documentElement.requestFullscreen?.().catch(()=>{}):document.exitFullscreen?.().catch(()=>{})};
+$('customBtn').onclick=()=>{$('iRec').value=cfg.recipient||'';$('iTitle').value=cfg.title;$('iBody').value=cfg.body;$('cModal').classList.add('open')};
+$('cClose').onclick=()=>$('cModal').classList.remove('open');
+$('cSave').onclick=()=>{cfg={recipient:$('iRec').value.trim(),title:$('iTitle').value.trim()||DEF.title,body:$('iBody').value.trim()||DEF.body};sv(SK,cfg);applyCfg();$('cModal').classList.remove('open');tip('تم الحفظ ✨')};
+$('cReset').onclick=()=>{cfg={...DEF};sv(SK,cfg);applyCfg();$('iRec').value='';$('iTitle').value=cfg.title;$('iBody').value=cfg.body};
+const renderW=()=>{$('wList').innerHTML='';wishes.forEach((w,i)=>{const d=document.createElement('div');d.className='witem';d.innerHTML=`<span>🏮 ${w}</span>`;const b=document.createElement('button');b.className='wdel';b.textContent='حذف';b.onclick=()=>{wishes.splice(i,1);sv(WK,wishes);renderW()};d.appendChild(b);$('wList').appendChild(d)})};
+const spawnL=t=>{const e=document.createElement('div');e.className='lantern';e.style.left=(10+Math.random()*80)+'vw';e.style.animationDuration=(9+Math.random()*4)+'s';e.innerHTML=`<div class="lbody"></div><div class="ltxt"></div>`;e.querySelector('.ltxt').textContent=t;$('lanternLayer').appendChild(e);setTimeout(()=>e.remove(),14000)};
+$('wishBtn').onclick=()=>{renderW();$('wModal').classList.add('open')};
+$('wClose').onclick=()=>$('wModal').classList.remove('open');
+$('wLaunch').onclick=()=>{const v=$('wInput').value.trim();if(!v)return tip('اكتب أمنية أولاً 🏮');wishes.unshift(v);sv(WK,wishes);$('wInput').value='';$('wModal').classList.remove('open');spawnL(v);tick(true);tip('انطلقت أمنيتك ✨')};
+updS();
+})();
+</script>
+</body>
+</html>
